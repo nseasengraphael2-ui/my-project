@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Integration Setup - Tamile SHS Academy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Tamasil SHS Academy</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="admission.html">Admission</a></li>
+                <li><a href="application.html">Apply Now</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Google Integration Guide</h1>
+        <p>Connect W-TAMASIL SHS with Google Services</p>
+    </section>
+
+    <!-- Setup Instructions -->
+    <section class="integration-section">
+        <div class="container">
+            <h2>Google Services Integration</h2>
+            <p class="intro-text">This guide helps you set up Google services integration for file storage, authentication, and more.</p>
+
+            <!-- Step 1: Create Google Cloud Project -->
+            <div class="setup-card">
+                <h3><i class="fas fa-cloud"></i> Step 1: Create Google Cloud Project</h3>
+                <ol>
+                    <li>Visit <a href="https://console.cloud.google.com" target="_blank">Google Cloud Console</a></li>
+                    <li>Click "Select a Project" → "New Project"</li>
+                    <li>Enter project name: "W-TAMASIL SHS"</li>
+                    <li>Click "Create" and wait for the project to be created</li>
+                    <li>Select the newly created project from the dropdown</li>
+                </ol>
+                <div class="code-block">
+                    <strong>Project Setup Complete!</strong>
+                    <p>Your Project ID will be used in configuration files.</p>
+                </div>
+            </div>
+
+            <!-- Step 2: Enable Required APIs -->
+            <div class="setup-card">
+                <h3><i class="fas fa-toggle-on"></i> Step 2: Enable Google APIs</h3>
+                <p>Enable these APIs in your Google Cloud Project:</p>
+                <ul>
+                    <li><strong>Google Drive API</strong> - For file storage and retrieval</li>
+                    <li><strong>Google Photos API</strong> - For photo management</li>
+                    <li><strong>Google Calendar API</strong> - For scheduling</li>
+                    <li><strong>Gmail API</strong> - For email communication</li>
+                    <li><strong>Google Sheets API</strong> - For data management</li>
+                </ul>
+                <p><strong>Steps:</strong></p>
+                <ol>
+                    <li>Go to APIs & Services → Library</li>
+                    <li>Search for each API above</li>
+                    <li>Click the API card</li>
+                    <li>Click "Enable" button</li>
+                    <li>Repeat for all APIs</li>
+                </ol>
+            </div>
+
+            <!-- Step 3: Create OAuth Credentials -->
+            <div class="setup-card">
+                <h3><i class="fas fa-key"></i> Step 3: Create OAuth 2.0 Credentials</h3>
+                <p><strong>For Web Application:</strong></p>
+                <ol>
+                    <li>Go to APIs & Services → Credentials</li>
+                    <li>Click "Create Credentials" → "OAuth client ID"</li>
+                    <li>Select "Web application"</li>
+                    <li>Add authorized redirect URIs:
+                        <ul>
+                            <li>http://localhost:3000/auth/callback</li>
+                            <li>https://yourdomain.com/auth/callback</li>
+                        </ul>
+                    </li>
+                    <li>Click "Create"</li>
+                    <li>Copy the Client ID and Client Secret</li>
+                </ol>
+                <div class="code-block">
+                    <strong>Save these values:</strong>
+                    <code>
+                        CLIENT_ID=your_client_id<br>
+                        CLIENT_SECRET=your_client_secret
+                    </code>
+                </div>
+            </div>
+
+            <!-- Step 4: Configure Environment Variables -->
+            <div class="setup-card">
+                <h3><i class="fas fa-cogs"></i> Step 4: Set Environment Variables</h3>
+                <p>Create a <code>.env</code> file in your project root:</p>
+                <div class="code-block">
+                    <code>
+# Google OAuth Credentials<br>
+GOOGLE_CLIENT_ID=your_client_id<br>
+GOOGLE_CLIENT_SECRET=your_client_secret<br>
+GOOGLE_REDIRECT_URI=http://localhost:3000/auth/callback<br>
+<br>
+# Google Drive API<br>
+GOOGLE_DRIVE_FOLDER_ID=your_folder_id<br>
+<br>
+# Backend Configuration<br>
+NODE_ENV=development<br>
+PORT=3000<br>
+DATABASE_URL=your_database_url
+                    </code>
+                </div>
+            </div>
+
+            <!-- Step 5: Configure OAuth Consent Screen -->
+            <div class="setup-card">
+                <h3><i class="fas fa-check-circle"></i> Step 5: Configure OAuth Consent Screen</h3>
+                <ol>
+                    <li>Go to APIs & Services → OAuth Consent Screen</li>
+                    <li>Select "External" user type</li>
+                    <li>Click "Create"</li>
+                    <li>Fill in the form:
+                        <ul>
+                            <li>App name: "W-TAMASIL SHS"</li>
+                            <li>User support email: admin@eliteshs.edu.gh</li>
+                            <li>Developer contact: your@email.com</li>
+                        </ul>
+                    </li>
+                    <li>Add scopes:
+                        <ul>
+                            <li>drive (Files)</li>
+                            <li>photos (Photos)</li>
+                            <li>email</li>
+                            <li>profile</li>
+                        </ul>
+                    </li>
+                    <li>Add test users (your email addresses)</li>
+                    <li>Save and Continue</li>
+                </ol>
+            </div>
+
+            <!-- Features Enabled -->
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-file-upload"></i>
+                    <h4>Google Drive Upload</h4>
+                    <p>Store application documents in Google Drive</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-image"></i>
+                    <h4>Google Photos Integration</h4>
+                    <p>Manage school photo gallery from Google Photos</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-calendar"></i>
+                    <h4>Google Calendar Events</h4>
+                    <p>Sync admissions timeline and events</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Gmail Integration</h4>
+                    <p>Send automated emails to applicants</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-table"></i>
+                    <h4>Google Sheets Storage</h4>
+                    <p>Backup application data to Google Sheets</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-lock"></i>
+                    <h4>Secure Authentication</h4>
+                    <p>OAuth 2.0 secure sign-in system</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Backend Setup -->
+    <section class="backend-section">
+        <div class="container">
+            <h2>Backend Integration</h2>
+            <p>Install dependencies and set up your backend server.</p>
+
+            <div class="setup-card">
+                <h3>Node.js Express Setup</h3>
+                <p><strong>Install required packages:</strong></p>
+                <div class="code-block">
+                    <code>
+npm install express<br>
+npm install google-auth-library<br>
+npm install googleapis<br>
+npm install dotenv<br>
+npm install axios<br>
+npm install cors<br>
+npm install body-parser<br>
+npm install multer
+                    </code>
+                </div>
+            </div>
+
+            <div class="setup-card">
+                <h3>Basic Server Setup (server.js)</h3>
+                <div class="code-block">
+                    <code>
+const express = require('express');<br>
+const { google } = require('googleapis');<br>
+require('dotenv').config();<br>
+<br>
+const app = express();<br>
+app.use(express.json());<br>
+<br>
+const oauth2Client = new google.auth.OAuth2(<br>
+&nbsp;&nbsp;process.env.GOOGLE_CLIENT_ID,<br>
+&nbsp;&nbsp;process.env.GOOGLE_CLIENT_SECRET,<br>
+&nbsp;&nbsp;process.env.GOOGLE_REDIRECT_URI<br>
+);<br>
+<br>
+// Routes will go here<br>
+<br>
+const PORT = process.env.PORT || 3000;<br>
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+                    </code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frontend Integration -->
+    <section class="frontend-section">
+        <div class="container">
+            <h2>Frontend Setup</h2>
+
+            <div class="setup-card">
+                <h3>Load Google API Script</h3>
+                <p>Add this script tag to your HTML head:</p>
+                <div class="code-block">
+                    <code>
+&lt;script src="https://accounts.google.com/gsi/client" async defer&gt;&lt;/script&gt;<br>
+&lt;script src="https://apis.google.com/js/api.js"&gt;&lt;/script&gt;
+                    </code>
+                </div>
+            </div>
+
+            <div class="setup-card">
+                <h3>Google Sign-In Button HTML</h3>
+                <div class="code-block">
+                    <code>
+&lt;div id="g_id_onload"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data-client_id="YOUR_CLIENT_ID"<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data-callback="handleCredentialResponse"&gt;<br>
+&lt;/div&gt;<br>
+&lt;div class="g_id_signin" data-type="standard"&gt;&lt;/div&gt;
+                    </code>
+                </div>
+            </div>
+
+            <div class="setup-card">
+                <h3>Upload to Google Drive</h3>
+                <p>Use this function to upload files:</p>
+                <div class="code-block">
+                    <code>
+async function uploadToGoogleDrive(file) {<br>
+&nbsp;&nbsp;const formData = new FormData();<br>
+&nbsp;&nbsp;formData.append('file', file);<br>
+&nbsp;&nbsp;formData.append('folderId', FOLDER_ID);<br>
+<br>
+&nbsp;&nbsp;const response = await fetch('/api/drive/upload', {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;method: 'POST',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;body: formData<br>
+&nbsp;&nbsp;});<br>
+<br>
+&nbsp;&nbsp;return response.json();<br>
+}
+                    </code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testing & Deployment -->
+    <section class="testing-section">
+        <div class="container">
+            <h2>Testing & Deployment</h2>
+
+            <div class="setup-card">
+                <h3><i class="fas fa-flask"></i> Testing Checklist</h3>
+                <ul>
+                    <li>✅ Google Sign-In button displays correctly</li>
+                    <li>✅ OAuth authentication flow works</li>
+                    <li>✅ Files upload to Google Drive</li>
+                    <li>✅ Photos load from Google Photos</li>
+                    <li>✅ Email notifications send via Gmail</li>
+                    <li>✅ Calendar events sync properly</li>
+                    <li>✅ Form data backs up to Google Sheets</li>
+                    <li>✅ Error handling works correctly</li>
+                </ul>
+            </div>
+
+            <div class="setup-card">
+                <h3><i class="fas fa-rocket"></i> Deployment Steps</h3>
+                <ol>
+                    <li>Set production environment in .env</li>
+                    <li>Update OAuth redirect URIs to production domain</li>
+                    <li>Deploy backend (Heroku, AWS, Google Cloud)</li>
+                    <li>Deploy frontend (Netlify, Vercel, GitHub Pages)</li>
+                    <li>Test all Google integrations in production</li>
+                    <li>Submit OAuth consent screen for production</li>
+                    <li>Monitor logs and user feedback</li>
+                </ol>
+            </div>
+
+            <div class="setup-card">
+                <h3><i class="fas fa-exclamation-triangle"></i> Security Best Practices</h3>
+                <ul>
+                    <li>Never commit .env file to version control</li>
+                    <li>Use environment variables for all credentials</li>
+                    <li>Enable HTTPS for all OAuth redirects</li>
+                    <li>Validate all file uploads on backend</li>
+                    <li>Implement rate limiting on APIs</li>
+                    <li>Use Firebase security rules (if using Firebase)</li>
+                    <li>Regularly rotate API keys and secrets</li>
+                    <li>Monitor for unauthorized access attempts</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support & Resources -->
+    <section class="resources-section">
+        <div class="container">
+            <h2>Resources & Support</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>Google APIs Documentation</h4>
+                    <p><a href="https://developers.google.com/docs" target="_blank">Official Google Documentation</a></p>
+                </div>
+                <div class="resource-card">
+                    <h4>OAuth 2.0 Guide</h4>
+                    <p><a href="https://developers.google.com/identity/protocols/oauth2" target="_blank">OAuth 2.0 Protocols</a></p>
+                </div>
+                <div class="resource-card">
+                    <h4>Google Drive API</h4>
+                    <p><a href="https://developers.google.com/drive/api" target="_blank">Drive API Docs</a></p>
+                </div>
+                <div class="resource-card">
+                    <h4>Google Photos API</h4>
+                    <p><a href="https://developers.google.com/photos" target="_blank">Photos API Docs</a></p>
+                </div>
+                <div class="resource-card">
+                    <h4>Gmail API</h4>
+                    <p><a href="https://developers.google.com/gmail/api" target="_blank">Gmail API Docs</a></p>
+                </div>
+                <div class="resource-card">
+                    <h4>Node.js Google Client</h4>
+                    <p><a href="https://github.com/googleapis/google-api-nodejs-client" target="_blank">GitHub Repository</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Tamasil SHS Academy</h4>
+                    <p>Empowering students to achieve academic excellence and personal growth.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="admission.html">Admission</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 123 modina hotel Road, Education City</p>
+                    <p>📞 +233 (0) 123 456 789</p>
+                    <p>📧 info@tamasilteshs.edu.gh</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <p class="footer-bottom">&copy; 2024 Tamasil SHS Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

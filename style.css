@@ -1,0 +1,128 @@
+body{
+
+    background-color: lightblue;
+}
+/* Top Header */
+.top-header{
+  display: flex;
+  justify-content: space-between;
+  background: #34495e;
+  color: white;
+  padding: 5px 20px;
+  font-size: 14px;
+  align-items: center;
+}
+
+.top-right input{
+  padding: 3px 7px;
+  border-radius: 15px 0 0 15px;
+  border: none;
+  outline: none;
+}
+
+.top-right button{
+  padding: 3px 10px;
+  border-radius: 0 15px 15px 0;
+  border: none;
+  background: orange;
+  color: white;
+  cursor: pointer;
+}
+
+/* Middle Header */
+.middle-header{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2c3e50;
+  color: white;
+  padding: 15px 20px;
+}
+
+.middle-header .logo img{
+  height: 60px;
+  margin-right: 15px;
+}
+
+.middle-header .logo span{
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Bottom Header / Navigation */
+.bottom-header{
+  background: #27ae60;
+}
+
+.bottom-header nav{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.bottom-header nav a{
+  color: white;
+  font-weight: bold;
+  padding: 5px 10px;
+  transition: 0.3s;
+}
+
+.bottom-header nav a:hover{
+  background: #1e8449;
+  border-radius: 5px;
+}
+
+/* Login Form */
+.login-form{
+  display: none;
+  position: absolute;
+  top: 35px; /* adjust to appear below top header */
+  right: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  color: black;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.login-form input{
+  width: 100%;
+  padding: 5px;
+  margin: 5px 0;
+}
+
+.login-submit{
+  width: 100%;
+  background: green;
+  color: white;
+  border: none;
+  padding: 5px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.login-close{
+  width: 100%;
+  background: red;
+  color: white;
+  border: none;
+  padding: 5px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media(max-width:768px){}
+  .top-header, .middle-header, .bottom-header nav{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .top-right{
+    margin-top: 5px;
+  }
+
+  .bottom-header nav{
+    gap: 10px;
+  }
